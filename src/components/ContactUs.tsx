@@ -65,7 +65,7 @@ const ContactUs = () => {
               <ul>
                 {/* Address */}
                 <li className="flex mb-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded bg-[#c00838] text-gray-50">
+                  <div className="flex h-10 w-10 items-center justify-center rounded bg-[#033d0b] text-gray-50">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="24"
@@ -97,7 +97,7 @@ const ContactUs = () => {
 
                 {/* Contact */}
                 <li className="flex mb-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded bg-[#c00838] text-gray-50">
+                  <div className="flex h-10 w-10 items-center justify-center rounded bg-[#033d0b] text-gray-50">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="24"
@@ -130,7 +130,7 @@ const ContactUs = () => {
 
                 {/* Working Hours */}
                 <li className="flex">
-                  <div className="flex h-10 w-10 items-center justify-center rounded bg-[#c00838] text-gray-50">
+                  <div className="flex h-10 w-10 items-center justify-center rounded bg-[#033d0b] text-gray-50">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="24"
@@ -181,7 +181,7 @@ const ContactUs = () => {
                         required
                         type="text"
                         placeholder="email"
-                        className={`input input-bordered bg-[#e0dad5] w-[350px] lg:w-[450px] ${
+                        className={`input input-bordered bg-[#ecf7ee] w-[350px] lg:w-[450px] ${
                           errors.user_email ? "border-red-500" : ""
                         }`}
                         {...register("user_email", {
@@ -203,7 +203,7 @@ const ContactUs = () => {
                         required
                         type="text"
                         placeholder="phone"
-                        className={`input input-bordered bg-[#e0dad5] w-[350px] lg:w-[450px] ${
+                        className={`input input-bordered bg-[#ecf7ee] w-[350px] lg:w-[450px] ${
                           errors.phone ? "border-red-500" : ""
                         }`}
                         {...register("phone", {
@@ -222,7 +222,7 @@ const ContactUs = () => {
                         <span className="text-black">Message:</span>
                       </div>
                       <textarea
-                        className={`textarea textarea-bordered h-24 bg-[#e0dad5] w-[350px] lg:w-[450px] ${
+                        className={`textarea textarea-bordered h-24 bg-[#ecf7ee] w-[350px] lg:w-[450px] ${
                           errors.additionalNote ? "border-red-500" : ""
                         }`}
                         {...register("additionalNote", {
@@ -242,7 +242,7 @@ const ContactUs = () => {
                       whileHover={{ scale: 1.05 }}
                       transition={{ duration: 0.3 }}
                     >
-                      <button className="w-36 h-14 bg-gradient-to-r from-[#c00838] to-[#d21c4c] hover:bg-[#132836] border-none rounded-md text-[18px] text-white font-bold transition-all duration-300">
+                      <button className="w-full h-14 bg-[#033d0b] hover:bg-[#132836] border-none rounded-md text-[18px] text-white font-bold transition-all duration-300">
                         Submit
                       </button>
                     </motion.div>

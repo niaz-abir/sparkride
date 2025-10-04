@@ -13,7 +13,7 @@ const Footer = () => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7 }}
       viewport={{ once: true, amount: 0.3 }}
-      className="mt-24 pb-6 bg-[#d4cac4] shadow-md shadow-[#b1aa9c] "
+      className="mt-24 pb-6 bg-[#57d47b] shadow-md shadow-[#b1aa9c] "
     >
       <footer className="footer text-black p-10">
         {/* Company Intro */}
@@ -22,7 +22,7 @@ const Footer = () => {
           <h1 className="text-[25px] font-bold">
             Delivering Reliable Solutions"
           </h1>
-          <button className="p-4 mt-4 pl-2 bg-gradient-to-r text-white from-[#c00838] to-[#d21c4c] border-none rounded-md text-[18px]  font-bold transition-all duration-300">
+          <button className="p-4 mt-4 pl-2 bg-[#033d0b] text-white border-none rounded-md text-[18px]  font-bold transition-all duration-300">
             <Link href="contact-us" className="pt-2">
               Let's Connect
             </Link>
@@ -56,14 +56,14 @@ const Footer = () => {
           <h6 className="font-semibold text-[16px] pt-2">Phone:</h6>
           <p className="text-[18px]">+1 (425) 468-993</p>
           <h6 className="font-semibold text-[16px] pt-2">Email:</h6>
-          <p className="text-[18px]">support@hopwoodelectrical.com</p>
+          <p className="text-[18px]">support@Sparkride.com</p>
         </nav>
       </footer>
 
       {/* Bottom Bar */}
       <div className="flex justify-between p-2 mt-4">
         <div>
-          <h4>© 2024 Hopwood Electrical. All Rights Reserved.</h4>
+          <h4>© 2025 Sparkride All Rights Reserved.</h4>
         </div>
         <div className="flex gap-2">
           <Link href="https://www.facebook.com/">

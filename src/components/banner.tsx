@@ -9,18 +9,17 @@ import Image from "next/image";
 import Link from "next/link";
 
 // Import your images
-import image1 from "../../public/images/bannerElec.jpg";
-import image2 from "../../public/images/bannerElec1.jpg";
-import image3 from "../../public/images/bannerElec2.jpg";
-import image4 from "../../public/images/bannerElec2.jpg";
-import image5 from "../../public/images/bannerElec2.jpg";
+import image1 from "../../public/images/washbanner (3).jpg";
+import image2 from "../../public/images/washbanner (2).jpg";
+import image3 from "../../public/images/washbanner (1).jpg";
+import image4 from "../../public/images/washbanner (3).jpg";
+import image5 from "../../public/images/washbanner (1).jpg";
 
 export function Banner() {
   const [isLoading, setIsLoading] = useState(true);
 
-  // Simulate loading delay (optional)
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 500); // 0.5s delay
+    const timer = setTimeout(() => setIsLoading(false), 500);
     return () => clearTimeout(timer);
   }, []);
 
@@ -33,53 +32,50 @@ export function Banner() {
   }
 
   return (
-    <section>
-      <div className="grid backdrop-blur-xl p-6 rounded-md grid-cols-1 mb-20 mt-16 items-center justify-items-center md:grid-cols-2">
-        {/* Left Section */}
-        <div className="flex flex-col items-center gap-y-5 text-center md:items-start md:text-start">
-          <h1 className="text-[clamp(2rem,_4vw+1rem,_4rem)] font-extrabold capitalize text-[#c00838] leading-tight tracking-tight">
-            Smart Electronic Services You Can Trust !!!
-          </h1>
-          <p className="max-w-[35rem] text-lg leading-relaxed text-foreground-500">
-            With over 5 years of proven expertise, we deliver reliable
-            electronic solutions for homes and businesses. From device
-            installation to system upgrades and repairs, our team ensures
-            quality service designed around your needs.
-          </p>
-          <div className="flex items-center gap-x-4 pt-4 pb-4">
-            <Link
-              href="/#contact-us"
-              className="w-32 h-12 pl-2 pt-3 bg-gradient-to-r from-[#c00838] to-[#d21c4c] hover:bg-[#132836] border-none rounded-md text-[18px] text-white font-bold transition-all duration-300"
-            >
-              contact-us
-            </Link>
-          </div>
-        </div>
+    <section className="relative w-full mt-4 h-[600px] pr-4 mb-20">
+      <Swiper
+        modules={[Pagination, Autoplay]}
+        pagination={{ clickable: true }}
+        autoplay={{ delay: 3000, disableOnInteraction: false }}
+        loop={true}
+        className="h-full w-full"
+      >
+        {[image1, image2, image3, image4, image5].map((img, index) => (
+          <SwiperSlide key={index} className="relative">
+            {/* Background Image */}
+            <Image
+              src={img}
+              alt={`Hero ${index + 1}`}
+              className="object-cover w-full h-full"
+              fill
+              priority={index === 0}
+            />
 
-        {/* Right Section: Swiper with fixed height */}
-        <div className="ml-0 lg:ml-6 w-full h-[500px]">
-          <Swiper
-            modules={[Pagination, Autoplay]}
-            pagination={{ clickable: true }}
-            autoplay={{ delay: 3000, disableOnInteraction: false }}
-            loop={true}
-            className="h-full rounded-md"
-          >
-            {[image1, image2, image3, image4, image5].map((img, index) => (
-              <SwiperSlide key={index}>
-                <Image
-                  src={img}
-                  alt={`Hero ${index + 1}`}
-                  className="rounded-md object-cover"
-                  width={900}
-                  height={500}
-                  priority={index === 0} // Prioritize the first image
-                />
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </div>
-      </div>
+            {/* Overlay */}
+            <div className="absolute inset-0 bg-black bg-opacity-60"></div>
+
+            {/* Text Content */}
+            <div className="absolute inset-0 flex  flex-col items-center justify-center text-center text-white px-4">
+              <h1 className="text-[clamp(2rem,_4vw+1rem,_4rem)]  font-extrabold capitalize leading-tight tracking-tight">
+                Smart <span className="text-[#44CF6C]">Car Washing </span>{" "}
+                Services
+                <br></br> You Can Trust !!!
+              </h1>
+              <p className="max-w-[40rem] mt-4 text-lg leading-relaxed">
+                With over 5 years of proven expertise, we deliver reliable
+                electronic solutions for homes and businesses. From device
+                installation to system upgrades and repairs.
+              </p>
+              <Link
+                href="/#contact-us"
+                className="mt-6 w-36 h-12 flex items-center justify-center bg-[#44CF6C]  rounded-md text-[18px] text-white font-bold transition-all duration-300"
+              >
+                Contact Us
+              </Link>
+            </div>
+          </SwiperSlide>
+        ))}
+      </Swiper>
     </section>
   );
 }

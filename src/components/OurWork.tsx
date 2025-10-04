@@ -3,12 +3,12 @@ import Image from "next/image";
 import { RiHomeLine } from "react-icons/ri";
 import { MdOutlineMapsHomeWork } from "react-icons/md";
 import { motion } from "framer-motion";
-import image1 from "../../public/images/work (1).jpeg";
-import image2 from "../../public/images/work (1).jpg";
-import image3 from "../../public/images/work (2).jpeg";
-import image4 from "../../public/images/work (2).jpeg";
-import image5 from "../../public/images/work (3).jpeg";
-import image6 from "../../public/images/work (3).jpeg";
+import image1 from "../../public/images/carwash (1).jpg";
+import image2 from "../../public/images/carwash (2).jpg";
+import image3 from "../../public/images/carwash (3).jpg";
+import image4 from "../../public/images/carwash (4).jpg";
+import image5 from "../../public/images/carwash (5).jpg";
+import image6 from "../../public/images/carwash (6).jpg";
 
 const OurWork = () => {
   const allWork = [
@@ -82,11 +82,11 @@ const OurWork = () => {
   return (
     <section id="activities" className="py-14">
       <div className="mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="font-bold pb-8 text-[#c00838] text-center text-4xl">
-          Our Work in Action
+        <h1 className="font-bold pb-6 text-[#033d0b]   text-center text-4xl">
+          Our Gallery
         </h1>
-        <p className="text-[18px] text-black text-center">
-          Safe. Reliable. High-quality—our projects speak for themselves.
+        <p className="text-[20px] text-black text-center">
+          Safe, Reliable and High-quality—our projects speak for themselves.
         </p>
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-14">
           {allWork.map((work) => (
@@ -108,9 +108,6 @@ const OurWork = () => {
                 />
               </div>
               <motion.div className="p-8" variants={textVariants}>
-                <h3 className="text-2xl flex gap-4 items-center font-semibold text-[#c00838] mb-1">
-                  <MdOutlineMapsHomeWork /> {work.name}
-                </h3>
                 <p className="text-lg">{work.details}</p>
               </motion.div>
             </motion.div>

@@ -2,9 +2,10 @@
 import React, { useState, useEffect } from "react";
 import { GiBee } from "react-icons/gi";
 import { MdElectricalServices, MdOutlinePermPhoneMsg } from "react-icons/md";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaCarSide, FaWhatsapp } from "react-icons/fa";
 import Link from "next/link";
 import { AiOutlineMenuFold } from "react-icons/ai";
+import { TbCarSuv } from "react-icons/tb";
 
 import image3 from "../../public/images/clothlogo.png";
 import Image from "next/image";
@@ -34,15 +35,19 @@ const Navbar = () => {
   }, []);
 
   return (
-    <div className="bg-[#DED6D1] shadow-md shadow-[#b1aa9c] ml-0 lg:ml-2 mr-0 lg:mr-2 rounded-sm">
-      <nav className="mt-2">
+    <div className="  ml-0 lg:ml-2 mr-0 lg:mr-2 rounded-sm">
+      <nav className="mt-2 border-none lg:border-b-2 lg:border-green-300 pr-2 pl-2  ">
         <div className="max-w-8xl flex flex-wrap items-center  justify-between mx-auto p-4">
           <Link href="/">
             {" "}
-            <h1 className="font-bold text-xl lg:text-3xl ml-2 lg:ml-8 flex gap-2 text-[#c00838] bg-[#e1dad6] p-2">
-              <RiLightbulbFlashLine />
-              Hopwood Electric
+            <h1 className="font-bold  text-xl lg:text-5xl ml-2 lg:ml-8 flex  text-[#44CF6C] ">
+              <FaCarSide className="text-gray-500 mr-2 " />
+              SPA<span className="text-black">RKR</span>IDE
             </h1>
+            <p className="text-[20px] lg:block hidden  text-gray-600 font-semibold  text-center">
+              {" "}
+              Car washing service
+            </p>
           </Link>
 
           {/* <img src={image3} alt=""/> */}
@@ -82,10 +87,18 @@ const Navbar = () => {
               </li>
               <li>
                 <a
-                  href="/#faq"
+                  href="/#gallery"
                   className="block py-2 px-3 text-[20px] lg:w-full   w-36 text-black rounded md:border-0"
                 >
-                  Faq
+                  Gallery
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#package"
+                  className="block py-2 px-3 text-[20px] lg:w-full   w-36 text-black rounded md:border-0"
+                >
+                  Package
                 </a>
               </li>
 
@@ -100,7 +113,7 @@ const Navbar = () => {
               <li>
                 <a
                   href="tel:+1 716 406 7972"
-                  className="p-2 flex items-center gap-2 text-[20px] lg:w-full bg-gradient-to-r from-[#c00838] to-[#dd1b4f]  w-56 text-white rounded md:border-0"
+                  className="p-2 flex items-center gap-2 text-[20px] lg:w-full bg-[#44CF6C]  w-56 text-white rounded md:border-0"
                 >
                   <MdOutlinePermPhoneMsg /> +1 (425) 548-4872
                 </a>

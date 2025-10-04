@@ -1,116 +1,82 @@
 "use client";
-import React from "react";
-import { motion } from "framer-motion";
+
 import {
-  RiBuilding2Line,
-  RiHomeLine,
-  RiLightbulbFlashLine,
-  RiPaintBrushLine,
-  RiToolsLine,
-  RiTShirt2Line,
-  RiWebhookLine,
-} from "react-icons/ri";
+  FaCarSide,
+  FaWater,
+  FaPumpSoap,
+  FaWind,
+  FaSprayCan,
+  FaBrush,
+} from "react-icons/fa";
 
-const Services = () => {
-  const allServices = [
-    {
-      id: 1,
-      name: "Residential Electrical Services",
-      no: "01",
-      icon: <RiHomeLine />,
-      details:
-        "Safe and reliable electrical solutions for your home, including wiring, lighting, panel upgrades, and repairs.",
-    },
-    {
-      id: 2,
-      name: "Commercial Electrical Services",
-      no: "02",
-      icon: <RiBuilding2Line />,
-      details:
-        "Professional electrical services for offices, shops, and businesses—ensuring efficiency, compliance, and safety.",
-    },
-    {
-      id: 3,
-      name: "Electrical Maintenance & Repairs",
-      no: "03",
-      icon: <RiToolsLine />,
-      details:
-        "From minor fixes to preventive maintenance, our team keeps your systems running smoothly and safely.",
-    },
-    {
-      id: 4,
-      name: "Lighting Installation & Upgrades",
-      no: "04",
-      icon: <RiLightbulbFlashLine />,
-      details:
-        "Modern lighting solutions, including LED upgrades, outdoor lighting, and custom installations to brighten any space.",
-    },
-  ];
+const services = [
+  {
+    icon: <FaCarSide className="text-4xl text-[#03440C]" />,
+    title: "Exterior Wash",
+    description:
+      "Thorough exterior wash to remove dirt, dust, and grime for a spotless shine.",
+  },
+  {
+    icon: <FaPumpSoap className="text-4xl text-[#03440C]" />,
+    title: "Interior Cleaning",
+    description:
+      "Vacuuming and deep cleaning of seats, carpets, and dashboard for a fresh feel.",
+  },
+  {
+    icon: <FaWater className="text-4xl text-[#03440C]" />,
+    title: "Underbody Wash",
+    description:
+      "High-pressure wash to clean and protect the underside of your car from rust.",
+  },
+  {
+    icon: <FaSprayCan className="text-4xl text-[#03440C]" />,
+    title: "Wax & Polish",
+    description:
+      "Premium waxing and polishing service to give your car a glossy, protected finish.",
+  },
+  {
+    icon: <FaWind className="text-4xl text-[#03440C]" />,
+    title: "Dry & Shine",
+    description:
+      "Quick dry with microfiber and shine treatment for a streak-free sparkling look.",
+  },
+  {
+    icon: <FaBrush className="text-4xl text-[#03440C]" />,
+    title: "Detailing Service",
+    description:
+      "Comprehensive detailing inside and out for a showroom-ready appearance.",
+  },
+];
 
+export default function Services() {
   return (
-    <section id="services" className="py-14">
-      <div className="text-center  p-4">
-        <h1 className="font-bold pb-8 text-[#c00838] text-center text-4xl">
-          Our Step-by-Step Project Process
-        </h1>
-        <p className="text-[18px] text-black">
-          At Hopwood Electrical, we make your experience smooth and stress-free
-          from start to finish. <br></br> Our expert team carefully manages
-          every stage, focusing on safety, quality, and your satisfaction
-        </p>
-      </div>
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 mr-6">
-        {allServices.map((service) => (
-          <motion.div
-            key={service.id}
-            className="bg-[#c8c1bc] rounded-md p-4 lg:w-96 m-6"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true, amount: 0.3 }}
-          >
-            <motion.div
-              className="p-4"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={{
-                visible: {
-                  transition: {
-                    staggerChildren: 0.4,
-                  },
-                },
-              }}
+    <section className="py-16 bg-white">
+      <div className="container mx-auto px-6">
+        {/* Section Heading */}
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-bold text-[#033d0b] ">Our Services</h2>
+          <p className="text-gray-600 text-[18px] mt-2">
+            Explore our professional car washing services designed to keep your
+            vehicle<br></br> spotless, protected, and shining like new.
+          </p>
+        </div>
+
+        {/* Services Grid */}
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((service, index) => (
+            <div
+              key={index}
+              className="p-6 bg-white rounded-xl shadow-md border hover:shadow-lg transition-shadow duration-300"
             >
-              <motion.h1
-                className="font-bold flex  rounded-md gap-2 pb-2 pt-2 text-[20px] lg:text-[28px] items-center"
-                variants={{
-                  hidden: { opacity: 0, x: -50 },
-                  visible: { opacity: 1, x: 0 },
-                }}
-                transition={{ duration: 0.7 }}
-              >
-                <span className="text-[#c00838] p-2 rounded-md">
-                  {service.icon}
-                </span>
-                {service.name}
-              </motion.h1>
-              <motion.h2
-                className="text-[18px] pt-4 pb-6"
-                variants={{
-                  hidden: { opacity: 0, y: 50 },
-                  visible: { opacity: 1, y: 0 },
-                }}
-                transition={{ duration: 0.5 }}
-              >
-                {service.details}
-              </motion.h2>
-            </motion.div>
-          </motion.div>
-        ))}
+              <div className="mb-4">{service.icon}</div>
+              <h3 className="text-xl font-semibold text-[#03440C]">
+                {service.title}
+              </h3>
+              <p className="mt-2 text-gray-600">{service.description}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
-};
-
-export default Services;
+}
